@@ -1,0 +1,8 @@
+﻿{
+  "title": "Lone Fisherman at Sunrise",
+  "style": "photorealistic, cinematic, misty overcast light, shot on 35mm, shallow depth of field",
+  "shots": [
+    {"id": 1, "duration_sec": 6, "prompt": "A weathered fisherman casts his line into the misty lake at sunrise. The golden hour light bathes him in warm hues, creating a serene and reflective atmosphere. Wide shot, handheld camera, natural skin texture, film grain."},
+    {"id": 2, "duration_sec": 9, "prompt": "The fisherman's focused gaze and steady hand guide the fishing line into the water. Slow dolly in, shallow depth of field, emphasizing the reflection of the misty lake and the rising sun. Golden hour light creates soft shadows and highlights the dew on the reeds."}
+  ]
+}

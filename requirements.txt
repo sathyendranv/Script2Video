@@ -1,0 +1,35 @@
+# Install torch FIRST from the CPU index (setup scripts do this):
+#   pip install "torch>=2.1,<2.16" --index-url https://download.pytorch.org/whl/cpu
+# torch is only used for model conversion and light tensor glue; all inference runs in OpenVINO.
+
+# OpenVINO stack (Intel)
+openvino>=2025.4.0
+nncf>=2.16.0
+
+# Model conversion / pipeline glue (pins follow Intel's wan2.2 notebook)
+diffusers==0.35.*
+transformers==4.49.0
+accelerate
+safetensors
+sentencepiece
+peft>=0.15.0
+ftfy
+regex
+huggingface_hub[hf_xet]
+pillow
+numpy
+
+# Video I/O (bundles an ffmpeg binary, no system install needed)
+imageio[ffmpeg]
+
+# Local chat and rendering interface
+gradio>=5.49,<6
+
+# MCP server + REST
+mcp>=2.0
+pydantic>=2.5
+starlette
+uvicorn
+
+# Tests
+pytest

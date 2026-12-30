@@ -1,0 +1,57 @@
+services:
+  ovms:
+    image: openvino/model_server:2026.5.1
+    user: "${S2V_UID:-1000}:${S2V_GID:-1000}"
+    group_add:
+      - "${RENDER_GID:?Set RENDER_GID to the group ID of the Intel render device}"
+    devices:
+      - "/dev/dri:/dev/dri"
+    environment:
+      HOME: /tmp
+    volumes:
+      - "${S2V_DOCKER_MODELS_DIR:-./models}:/models"
+    command:
+      - --source_model
+      - "${S2V_LLM_MODEL:-OpenVINO/Qwen2.5-7B-Instruct-int4-ov}"
+      - --model_repository_path
+      - /models
+      - --task
+      - text_generation
+      - --target_device
+      - "${LLM_DEVICE:-GPU}"
+      - --cache_size
+      - "2"
+      - --rest_port
+      - "8000"
+      - --rest_bind_address
+      - 0.0.0.0
+    restart: unless-stopped
+
+  studio:
+    build: .
+    user: "${S2V_UID:-1000}:${S2V_GID:-1000}"
+    group_add:
+      - "${RENDER_GID:?Set RENDER_GID to the group ID of the Intel render device}"
+    devices:
+      - "/dev/dri:/dev/dri"
+    environment:
+      HOME: /tmp
+      HF_HOME: /hf-cache
+      S2V_MODELS_DIR: /models
+      S2V_OUTPUT_DIR: /output
+      S2V_CACHE_DIR: /models/ov_cache
+      S2V_MODEL_PRECISION: "${S2V_MODEL_PRECISION:-INT4}"
+      S2V_DEVICE: "${S2V_DEVICE:-GPU}"
+      S2V_LLM_MODEL: "${S2V_LLM_MODEL:-OpenVINO/Qwen2.5-7B-Instruct-int4-ov}"
+      S2V_LLM_URL: http://ovms:8000/v3
+      S2V_UI_HOST: 0.0.0.0
+      S2V_UI_PORT: "7860"
+    volumes:
+      - "${S2V_DOCKER_MODELS_DIR:-./models}:/models"
+      - "${S2V_DOCKER_OUTPUT_DIR:-./output}:/output"
+      - "${S2V_DOCKER_HF_DIR:-./hf-cache}:/hf-cache"
+    ports:
+      - "127.0.0.1:${S2V_UI_PORT:-7860}:7860"
+    depends_on:
+      - ovms
+    restart: unless-stopped

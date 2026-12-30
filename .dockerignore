@@ -1,0 +1,11 @@
+.venv
+.git
+.models_dir
+models
+output
+logs
+ovms
+hf-cache
+__pycache__
+.pytest_cache
+*.mp4

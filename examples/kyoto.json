@@ -1,0 +1,16 @@
+{
+  "title": "Morning in Kyoto",
+  "style": "photorealistic, cinematic, soft morning light, shot on 35mm, shallow depth of field, film grain",
+  "shots": [
+    {
+      "id": 1,
+      "duration_sec": 4,
+      "prompt": "Slow dolly shot along a narrow stone street in Kyoto at dawn, thin mist drifting between dark wooden machiya houses, a woman in a navy kimono walks away from the camera carrying a red paper umbrella, soft diffused light, natural textures"
+    },
+    {
+      "id": 2,
+      "duration_sec": 3,
+      "prompt": "Close-up of steam rising from a ceramic cup of matcha on a worn wooden counter, warm sunlight streaking through a paper shoji window, gentle handheld camera, shallow focus, realistic reflections"
+    }
+  ]
+}
